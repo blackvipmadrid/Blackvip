@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Black VIP AI – Asistentes & Chatbots para Negocios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Black VIP AI – Agencia de IA y chatbots que automatizan tu negocio, consiguen más clientes y aumentan tus reservas 24/7."
+  />
+
+  <!-- Fuente Google (opcional, puedes quitar este link si no quieres usarla) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-main: #050505;
+      --bg-secondary: #111111;
+      --gold: #d4af37;
+      --text-light: #f5f5f5;
+      --text-muted: #b3b3b3;
+      --accent: #e2c46d;
+      --max-width: 1100px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b1b1b 0, #000 55%);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout base */
+    .container {
+      width: 90%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.75);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo span:first-child {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+    }
+
+    .logo span:last-child {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.22em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.85);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: radial-gradient(circle at top left, #2c2208 0, #000 55%);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.2s ease;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
+      background: radial-gradient(circle at top left, #3b2e0c 0, #000 55%);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      background: rgba(10, 10, 10, 0.8);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.9);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 550px;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.9rem 1.6rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.2s ease, border 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: #000;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.85);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(212, 175, 55, 0.8);
+      background: rgba(255, 255, 255, 0.03);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-note span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Hero visual */
+    .hero-card {
+      background: radial-gradient(circle at top, #2a2415 0, #050505 55%);
+      border-radius: 22px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -120%;
+      left: -50%;
+      background: radial-gradient(
+        circle at top,
+        rgba(255, 255, 255, 0.06),
+        transparent 55%
+      );
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    .hero-card-tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-chat {
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 12px;
+      line-height: 1.4;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.1rem;
+      gap: 0.8rem;
+      font-size: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stat {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 12px;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 0.18rem;
+    }
+
+    /* Secciones genéricas */
+    section {
+      padding: 3.2rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-heading h2 span {
+      color: var(--gold);
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 600px;
+      margin: 0.3rem auto 0;
+    }
+
+    /* Qué hacemos */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border-radius: 14px;
+      padding: 1.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.75);
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-light);
+    }
+
+    .card span.tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--gold);
+      margin-right: 0.35rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Para quién es */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      background: rgba(0, 0, 0, 0.7);
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .pill span {
+      color: var(--gold);
+    }
+
+    /* Cómo funciona */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+      counter-reset: step-counter;
+    }
+
+    .step {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 1.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+    }
+
+    .step::before {
+      counter-increment: step-counter;
+      content: "0" counter(step-counter);
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: rgba(212, 175, 55, 0.16);
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Beneficios */
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    .benefit {
+      background: linear-gradient(145deg, #101010, #050505);
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85);
+    }
+
+    .benefit h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+      color: var(--gold);
+    }
+
+    /* Casos de uso */
+    .use-cases {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+      font-size: 0.88rem;
+    }
+
+    .use-case {
+      background: var(--bg-secondary);
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .use-case h3 {
+      font-size: 0.96rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-light);
+    }
+
+    .use-case strong {
+      color: var(--gold);
+    }
+
+    /* CTA final */
+    .cta-section {
+      text-align: center;
+      padding: 3.2rem 0 3.8rem;
+      background: radial-gradient(circle at top, #151008 0, #000 55%);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      margin-top: 2.6rem;
+    }
+
+    .cta-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cta-section h2 span {
+      color: var(--gold);
+    }
+
+    .cta-section p {
+      max-width: 600px;
+      margin: 0 auto 1.8rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .cta-section .btn-primary {
+      font-size: 0.95rem;
+      padding: 1rem 2.3rem;
+    }
+
+    .cta-note {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 1.6rem 0 2.2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3,
+      .steps,
+      .use-cases {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none; /* Versión simple: ocultamos menú en móvil */
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4,
+      .grid-3,
+      .benefits,
+      .steps,
+      .use-cases {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-card {
+        padding: 1.4rem 1.2rem;
+      }
+
+      .cta-section {
+        padding: 2.6rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <span>BLACK VIP AI</span>
+        <span>asistentes & automatización</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#que-hacemos">Servicios</a>
+        <a href="#para-quien">Clientes</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#casos">Casos</a>
+      </nav>
+
+      <a
+        class="nav-cta"
+        href="https://wa.me/34722705922"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp directo
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>IA para negocios reales · Madrid</span>
+        </div>
+
+        <h1>
+          Asistentes y chatbots que
+          <span>venden por ti 24/7</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Automatizamos la atención a clientes, reservas y seguimiento para que
+          tengas más ingresos sin vivir pegado al móvil. Especialistas en
+          negocios de limusinas, eventos, villas y ocio.
+        </p>
+
+        <div class="hero-buttons">
+          <a
+            href="https://wa.me/34722705922"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            Quiero mi sistema de IA
+          </a>
+
+          <a href="#como-funciona" class="btn-secondary">
+            Ver cómo funciona
+          </a>
+        </div>
+
+        <p class="hero-note">
+          <span>Respuesta directa de José Andrés</span> · Estudio tu negocio y
+          te digo qué podemos automatizar exactamente.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div>
+            <div class="hero-card-title">Chat en tiempo real</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">
+              Simulación de un asistente IA para limusinas
+            </div>
+          </div>
+          <div class="hero-card-tag">Bot · 24/7</div>
+        </div>
+
+        <div class="hero-chat">
+          <div class="msg msg-user">
+            Hola, queremos una limusina para 10 personas este sábado por la
+            noche en Madrid. ¿Tenéis disponibilidad?
+          </div>
+          <div class="msg msg-bot">
+            ¡Hola! 👋 Sí, tenemos opciones para ese día.<br />
+            ¿A qué hora queréis que os recojamos y en qué zona empezaría el
+            recorrido?
+          </div>
+          <div class="msg msg-user">
+            Sobre las 22:30 por la zona de Gran Vía. ¿Precio aproximado?
+          </div>
+          <div class="msg msg-bot">
+            Para 10 personas, sábado 22:30 en Gran Vía, la limusina Hummer
+            negra serían <strong>290 €</strong> con 2 botellas de cava y parada
+            para fotos incluida. ¿Te reservo el horario?
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>+35%</strong>
+            más reservas medias al contestar al instante por WhatsApp.
+          </div>
+          <div class="hero-stat">
+            <strong>0 h perdidas</strong>
+            en responder preguntas repetidas. La IA se encarga.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ HACEMOS -->
+  <section id="que-hacemos">
+    <div class="container">
+      <div class="section-heading">
+        <h2><span>¿Qué</span> hacemos?</h2>
+        <p>
+          Creamos asistentes virtuales y chatbots que hablan como tu marca,
+          responden a tus clientes y dejan ventas y reservas prácticamente
+          cerradas.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag">Asistentes 24/7</span>
+          <h3>Atención automática</h3>
+          <p>
+            Bots conectados a WhatsApp, Instagram, web y Telegram que responden
+            al momento.
+          </p>
+          <ul>
+            <li>Resuelven dudas frecuentes.</li>
+            <li>Piden datos clave (fecha, personas, zona, presupuesto).</li>
+            <li>Te pasan solo los clientes filtrados.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag">Chatbots que venden</span>
+          <h3>Reservas y ventas</h3>
+          <p>
+            Diseño de conversaciones que convierten curiosos en clientes.
+          </p>
+          <ul>
+            <li>Envío automático de precios y opciones.</li>
+            <li>Recordatorios a quien no ha contestado.</li>
+            <li>Seguimiento sin que tengas que insistir tú.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag">Automatización</span>
+          <h3>Procesos internos</h3>
+          <p>
+            Reducimos trabajo manual en tu día a día.
+          </p>
+          <ul>
+            <li>Registro automático de leads.</li>
+            <li>Integración con calendarios y CRMs.</li>
+            <li>Flujos de trabajo personalizados.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag">A medida</span>
+          <h3>Tu marca, tu tono</h3>
+          <p>
+            Nada de bots genéricos. Configuramos el asistente con tu estilo de
+            comunicación.
+          </p>
+          <ul>
+            <li>Respuestas revisadas contigo.</li>
+            <li>Lenguaje cercano y profesional.</li>
+            <li>Ajustes constantes según resultados.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN ES -->
+  <section id="para-quien">
+    <div class="container">
+      <div class="section-heading">
+        <h2>¿Para <span>quién</span> es?</h2>
+        <p>
+          Para negocios que reciben muchos mensajes y no pueden permitirse
+          perder ni un solo cliente por falta de respuesta.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 1.8rem;">
+        <div class="pill">
+          <span>Limusinas, coches de lujo y transfers</span><br />
+          Empresas que quieren llenar agenda cada fin de semana.
+        </div>
+        <div class="pill">
+          <span>Discotecas, eventos y RRPP</span><br />
+          Listas, botellas, cumpleaños, mesas VIP automatizadas.
+        </div>
+        <div class="pill">
+          <span>Villas, casas rurales y alojamientos</span><br />
+          Consultas, disponibilidad, precios y solicitudes filtradas.
+        </div>
+      </div>
+
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        También trabajamos con clínicas, gimnasios, entrenadores, restaurantes
+        y cualquier negocio que viva de atender clientes por WhatsApp o redes.
+      </p>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-heading">
+        <h2>¿Cómo <span>funciona</span>?</h2>
+        <p>
+          Un proceso sencillo, sin tecnicismos. Tú me explicas tu negocio y yo
+          me encargo de la parte técnica.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>1. Análisis del negocio</h3>
+          <p>
+            Llamada rápida donde vemos cómo trabajas ahora, cuántos mensajes
+            recibes y qué parte quieres automatizar (precios, reservas, dudas,
+            etc.).
+          </p>
+        </div>
+
+        <div class="step">
+          <h3>2. Diseño del asistente</h3>
+          <p>
+            Construimos los flujos de conversación y configuramos la IA para
+            que responda con tu tono, tus normas y tus condiciones reales.
+          </p>
+        </div>
+
+        <div class="step">
+          <h3>3. Lanzamiento y mejora</h3>
+          <p>
+            Probamos con clientes reales, medimos resultados y vamos afinando
+            respuestas para que cada día convierta mejor y te quite más trabajo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <h2>Beneficios <span>claros</span></h2>
+        <p>
+          No vendemos humo. El objetivo es muy simple: más reservas, menos
+          horas de móvil y una imagen de marca mucho más profesional.
+        </p>
+      </div>
+
+      <div class="benefits">
+        <div class="benefit">
+          <h3>⏱ Ahorro de tiempo</h3>
+          <p>
+            Dejas de responder las mismas preguntas una y otra vez. La IA lo
+            hace por ti con la información que tú le marques.
+          </p>
+        </div>
+
+        <div class="benefit">
+          <h3>💶 Más ingresos</h3>
+          <p>
+            Contestar al momento aumenta muchísimo la probabilidad de cerrar
+            la reserva. No pierdes clientes por tardar horas en responder.
+          </p>
+        </div>
+
+        <div class="benefit">
+          <h3>🕒 24/7 sin parar</h3>
+          <p>
+            Mientras tú duermes, estás en una reunión o conduces, el asistente
+            sigue atendiendo y recogiendo datos de clientes.
+          </p>
+        </div>
+
+        <div class="benefit">
+          <h3>😎 Imagen profesional</h3>
+          <p>
+            Respuestas ordenadas, claras y coherentes. Tu marca transmite
+            organización, rapidez y seriedad desde el primer mensaje.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASOS DE USO -->
+  <section id="casos">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Casos de <span>uso</span></h2>
+        <p>
+          Algunos ejemplos reales de cómo puede trabajar un sistema de IA en tu
+          día a día, sin complicaciones técnicas.
+        </p>
+      </div>
+
+      <div class="use-cases">
+        <div class="use-case">
+          <h3>Reservas de limusinas</h3>
+          <p>
+            <strong>Cliente:</strong> escribe por WhatsApp preguntando precio y
+            disponibilidad.<br /><br />
+            <strong>IA:</strong> pide fecha, hora, zona, número de personas,
+            muestra el modelo adecuado (Hummer, Lincoln, limobus) y da precio
+            aproximado. Deja la reserva pre-confirmada y te envía los datos
+            para cerrar.
+          </p>
+        </div>
+
+        <div class="use-case">
+          <h3>Villas y casas rurales</h3>
+          <p>
+            <strong>Cliente:</strong> quiere un fin de semana para 12 personas
+            y no tiene claro el presupuesto.<br /><br />
+            <strong>IA:</strong> filtra por fecha, personas, zona, tipo de
+            evento y presupuesto. Envía solo a tu móvil los clientes que
+            realmente encajan con tu oferta.
+          </p>
+        </div>
+
+        <div class="use-case">
+          <h3>Discotecas y eventos</h3>
+          <p>
+            <strong>Cliente:</strong> pregunta por lista, mesas o cumpleaños.<br /><br />
+            <strong>IA:</strong> explica normas, horarios, precios aproximados,
+            recoge nombres, número de personas y deja todo guardado en un
+            listado para esa noche.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>
+        Lleva tu negocio a <span>modo automático</span>
+      </h2>
+      <p>
+        Si recibes muchos mensajes al día, ya sabes que cada respuesta lenta es
+        una reserva perdida. Deja que la IA haga el trabajo pesado por ti y
+        quédate solo con las operaciones que realmente generan dinero.
+      </p>
+
+      <a
+        href="https://wa.me/34722705922"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        Hablar ahora por WhatsApp
+      </a>
+
+      <div class="cta-note">
+        Trato directo con <strong>José Andrés Gómez</strong> · Madrid ·
+        Configuramos tu sistema y te lo dejo funcionando.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      Black VIP AI · Agencia de asistentes y automatización con IA · Madrid<br />
+      Contacto directo:
+      <a href="https://wa.me/34722705922" target="_blank" rel="noopener noreferrer"
+        >+34 722 705 922</a
+      >
+    </div>
+  </footer>
+</body>
+</html>
